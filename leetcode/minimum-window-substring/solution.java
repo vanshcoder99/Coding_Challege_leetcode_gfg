@@ -1,8 +1,7 @@
 class Solution {
     public String minWindow(String s, String t) {
         int n1 = s.length(), n2 = t.length();
-        int mlen = Integer.MAX_VALUE,l=0,cnt=0;
-        String ans = "";
+        int mlen = Integer.MAX_VALUE,l=0,cnt=0,sidx=-1;
         int[] hash = new int[256];
         for(int i=0;i<n2;i++){
             char ch = t.charAt(i);
@@ -19,7 +18,7 @@ class Solution {
                 int len = r - l + 1;
                 if(mlen>len){
                     mlen = len;
-                    ans = s.substring(l,r+1); 
+                    sidx = l;
                 }
                 char ch1 = s.charAt(l);
                 if(t.contains(String.valueOf(ch1))){
@@ -29,6 +28,6 @@ class Solution {
                 l++;
             }
         }
-        return ans;
+        return (mlen == Integer.MAX_VALUE) ? "" : s.substring(sidx,sidx+mlen);
     }
 }
