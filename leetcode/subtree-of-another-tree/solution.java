@@ -11,7 +11,8 @@ class Solution {
         Queue<TreeNode> q = new LinkedList<>();
         q.offer(root);
         while(!q.isEmpty()){
-            for(int i=0;i<q.size();i++){
+            int size = q.size();
+            for(int i=0;i<size;i++){
                 TreeNode node = q.poll();
                 if(node.val == subRoot.val){
                     boolean ans = func(node,subRoot);
