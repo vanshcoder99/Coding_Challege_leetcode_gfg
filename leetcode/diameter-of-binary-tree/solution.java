@@ -14,19 +14,17 @@
  * }
  */
 class Solution {
-    public int height(TreeNode root){
+    public int func(TreeNode root,int[] maxi) {
         if(root == null) return 0;
-        int l =  height(root.left);
-        int r =  height(root.right);
-        return 1 + Math.max(l,r);
+        int lh = func(root.left,maxi);
+        int rh = func(root.right,maxi);
+        maxi[0] = Math.max(maxi[0],lh + rh);
+        return 1 + Math.max(lh,rh);
     }
     public int diameterOfBinaryTree(TreeNode root) {
         if(root == null) return 0;
-        int lh = height(root.left);
-        int rh = height(root.right);
-        int maxi = lh + rh;
-        int ld = diameterOfBinaryTree(root.left);
-        int rd = diameterOfBinaryTree(root.right);
-        return Math.max(maxi,Math.max(ld,rd));
+        int[] maxi = new int[1];
+        func(root,maxi);
+        return maxi[0];
     }
 }
