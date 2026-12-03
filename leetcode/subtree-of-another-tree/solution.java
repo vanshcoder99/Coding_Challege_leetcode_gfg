@@ -6,7 +6,7 @@ class Solution {
         return func(root.left,subRoot.left) && func(root.right,subRoot.right);
     }
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        if(root == null && subRoot == null) return false;
+        if(root == null && subRoot == null) return true;
         if(root == null || subRoot == null) return false;
         Queue<TreeNode> q = new LinkedList<>();
         q.offer(root);
