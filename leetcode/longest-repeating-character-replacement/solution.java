@@ -7,16 +7,13 @@ class Solution {
             char ch = s.charAt(r);
             hash[ch-'A']++;
             mfreq = Math.max(mfreq,hash[ch-'A']);
-            while((r-l+1)-mfreq>k){
+            if((r-l+1)-mfreq>k){
                 char ch1 = s.charAt(l);
                 hash[ch1-'A']--;
                 mfreq = 0;
-                for(int i=0;i<26;i++){
-                    mfreq = Math.max(mfreq,hash[i]);
-                }
                 l++;
             }
-            mcnt = Math.max(mcnt,(r-l+1));
+            if((r-l+1)-mfreq<=k) mcnt = Math.max(mcnt,(r-l+1));
         }
         return mcnt;
     }
