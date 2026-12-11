@@ -1,18 +1,18 @@
 class Solution {
-    public void func(int i,int t,int[] can,List<Integer> list,List<List<Integer>> ans) {
-        if(i == can.length && t==0){
+    public void func(int i,int[] can, int target,List<Integer> list,List<List<Integer>> ans) {
+        if(target == 0){
             ans.add(new ArrayList<>(list));
             return;
-        }
-        if(i>=can.length || t<0) return;
+        } 
+        if(target<0 || i>=can.length) return;
         list.add(can[i]);
-        func(i,t-can[i],can,list,ans);
+        func(i,can,target-can[i],list,ans);
         list.remove(list.size()-1);
-        func(i+1,t,can,list,ans);
+        func(i+1,can,target,list,ans);
     }
-    public List<List<Integer>> combinationSum(int[] can, int t) {
+    public List<List<Integer>> combinationSum(int[] can, int target) {
         List<List<Integer>> ans = new ArrayList<>();
-        func(0,t,can,new ArrayList<>(),ans);
+        func(0,can,target,new ArrayList<>(),ans);
         return ans;
     }
 }
