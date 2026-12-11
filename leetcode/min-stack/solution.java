@@ -1,31 +1,45 @@
 class MinStack {
-    Stack<int[]> st;
+    Stack<Long> st;
+    long min;
     public MinStack() {
         st = new Stack<>();
+        min = Long.MAX_VALUE;
     }
     
-    public void push(int value) {
-        if(st.isEmpty()) st.push(new int[]{value,value});
-        else{
-            int m = getMin();
-            m = Math.min(m,value);
-            st.push(new int[]{value,m});
+    public void push(int val) {
+        long value = val;
+        if(st.isEmpty()){
+            st.push(value);
+            min = value;
+            return;
         }
+        if(value>min) st.push(value);
+        else{
+            long newval = 2*value - min;
+            st.push(newval);
+            min = value;
+        }
+
     }
     
     public void pop() {
         if(st.isEmpty()) return;
-        st.pop();
+        long newval = st.pop();
+        if(newval<min){
+            min = 2*min - newval;
+        }
     }
     
     public int top() {
         if(st.isEmpty()) return -1;
-        return st.peek()[0];
+        long x = st.peek();
+        if(x<min) return (int)min;
+        return (int)x;
     }
     
     public int getMin() {
         if(st.isEmpty()) return -1;
-        return st.peek()[1];
+        return (int)min;
     }
 }
 
