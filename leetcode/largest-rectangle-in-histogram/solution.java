@@ -1,16 +1,4 @@
 class Solution {
-    public int[] funcpse(int[] nums,int n) {
-        int[] pse = new int[n];
-        Stack<Integer> st = new Stack<>();
-        for(int i=0;i<n;i++){
-            while(!st.isEmpty() && nums[i]<=nums[st.peek()]){
-                st.pop();
-            }
-            pse[i] = (st.isEmpty()) ? -1 : st.peek();
-            st.push(i);
-        }
-        return pse;
-    }
     public int[] funcnse(int[] nums,int n) {
         int[] nse = new int[n];
         Stack<Integer> st = new Stack<>();
@@ -25,11 +13,17 @@ class Solution {
     }
     public int largestRectangleArea(int[] heights) {
         int n = heights.length;
-        int[] pse = funcpse(heights,n);
         int[] nse = funcnse(heights,n);
         int area = 0;
+        Stack<Integer> st = new Stack<>();
         for(int i=0;i<n;i++){
-            area = Math.max(area,(nse[i]-pse[i]-1)*heights[i]);
+            int pse = -1;
+            while(!st.isEmpty() && heights[i]<=heights[st.peek()]){
+                st.pop();
+            }
+            pse = (st.isEmpty()) ? -1 : st.peek();
+            area = Math.max(area,(nse[i]-pse-1)*heights[i]);
+            st.push(i);
         }
         return area;
     }
