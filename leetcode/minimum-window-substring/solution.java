@@ -8,6 +8,7 @@ class Solution {
             hash[ch]++;
         }
         StringBuilder ans = new StringBuilder();
+        int st = -1;
         for(int r=0;r<n;r++){
             char ch = s.charAt(r);
             if(t.contains(String.valueOf(ch))){
@@ -16,8 +17,8 @@ class Solution {
             }
             while(len == m && l<n){
                 if((r-l+1)<min){
-                    ans = new StringBuilder(s.substring(l,r+1));
                     min = r-l+1;
+                    st = l;
                 }
                 char ch1 = s.charAt(l);
                 if(t.contains(String.valueOf(ch1))){
@@ -27,6 +28,7 @@ class Solution {
                 l++;
             }
         }
+        if(st != -1) ans = new StringBuilder(s.substring(st,st+min));
         return ans.toString();
     }
 }
