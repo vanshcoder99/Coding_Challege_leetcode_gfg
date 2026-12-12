@@ -12,11 +12,9 @@ class Solution {
             ans.add(new ArrayList<>(list));
             return;
         }
-        StringBuilder sb = new StringBuilder();
         for(int k=i;k<n;k++){
-            sb.append(s.charAt(k));
             if(isPalindrome(s,i,k)){
-                list.add(sb.toString());
+                list.add(s.substring(i,k+1));
                 func(k+1,n,s,list,ans);
                 list.remove(list.size()-1);
             }
