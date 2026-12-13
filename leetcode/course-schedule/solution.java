@@ -1,29 +1,30 @@
 class Solution {
-    public boolean canFinish(int n, int[][] pre) {
+    public boolean canFinish(int course, int[][] preq) {
+        int n = course;
         List<List<Integer>> adj = new ArrayList<>();
-        int[] indeg = new int[n];
         for(int i=0;i<n;i++) adj.add(new ArrayList<>());
-        for(var it : pre){
-            adj.get(it[1]).add(it[0]);
-            indeg[it[0]]++;
+        int[] indeg = new int[n];
+        List<Integer> topo = new ArrayList<>();
+        for(var it : preq){
+            int u = it[1], v = it[0];
+            adj.get(u).add(v);
+            indeg[v]++;
         }
         Queue<Integer> q = new LinkedList<>();
-        int cnt = 0;
         for(int i=0;i<n;i++){
-            if(indeg[i] == 0){
-                q.offer(i);
-            }
+            if(indeg[i] == 0) q.offer(i);
         }
+
         while(!q.isEmpty()){
             int node = q.poll();
-            cnt++;
+            topo.add(node);
             for(var it : adj.get(node)){
                 indeg[it]--;
                 if(indeg[it] == 0) q.offer(it);
             }
         }
-        if(cnt != n) return false;
-        return true;
 
+        if(topo.size()<n) return false;
+        return true;
     }
 }
