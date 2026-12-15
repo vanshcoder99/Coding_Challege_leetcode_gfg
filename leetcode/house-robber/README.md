@@ -11,7 +11,10 @@ You are a professional robber planning to rob houses along a street. Each house 
 Given an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
 
  
-OriginalJavaExample 1:
+
+Original
+Java
+Example 1:
 
 Input: nums = [1,2,3,1]
 Output: 4
@@ -28,11 +31,11 @@ Total amount you can rob = 2 + 9 + 1 = 12.
 
 
  
+
 Constraints:
 
-
-	1 <= nums.length <= 100
-	0 <= nums[i] <= 400
+1 <= nums.length <= 100
+0 <= nums[i] <= 400
 
 ---
 *Auto-synced with [LeetPush](https://github.com/RIKKY-J/LeetPush)*
