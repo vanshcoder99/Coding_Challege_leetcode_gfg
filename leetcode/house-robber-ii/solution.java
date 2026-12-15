@@ -3,9 +3,9 @@ class Solution {
         if(i < 0) return 0;
         if(i == 0) return nums[0];
         if(dp[i] != -1) return dp[i];
-        int c1 = nums[i];
-        if(i>1) c1 += func(i-2,nums,dp);
-        int c2 = func(i-1,nums,dp);
+        int c1 = (int)-1e9, c2 = (int)-1e9;
+        if(i>0) c1 = nums[i] + func(i-2,nums,dp);
+        c2 = func(i-1,nums,dp);
         return dp[i] = Math.max(c1,c2);
     }
     public int rob(int[] nums) {
