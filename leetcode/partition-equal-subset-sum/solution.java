@@ -1,8 +1,7 @@
 class Solution {
     public boolean func(int i,int[] nums,int target,int[][] dp){
         if(target == 0) return true;
-        if(i==0 && nums[0] == target) return true;
-        if(target<0 || i < 0) return false;
+        if(i==0) return (nums[0] == target);
         if(dp[i][target] != -1) return (dp[i][target] == 1);
         boolean take = false;
         if(target>=nums[i]){
